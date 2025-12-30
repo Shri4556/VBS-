@@ -91,7 +91,7 @@ public class UserController {
     public String add(@RequestBody User user,@PathVariable int adminId )
     {
         History h1 = new History();
-        h1.setDescription("Admin "+adminId+"Created user "+user.getUsername());
+        h1.setDescription("Admin "+adminId + " Created user " +user.getUsername());
         userRepo.save(user);
         if(user.getBalance()>0) {
             User user2 = userRepo.findByUsername(user.getUsername());
@@ -116,7 +116,7 @@ public class UserController {
             return "Balance Should BE zero ";
         }
         History h1 =new History();
-        h1.setDescription("Admin "+adminId+"Deleted User"+user.getUsername());
+        h1.setDescription("Admin "+adminId+" Deleted User"+user.getUsername());
 
         historyRepo.save(h1);
         userRepo.delete(user);
